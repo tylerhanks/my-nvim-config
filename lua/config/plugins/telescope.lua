@@ -2,20 +2,6 @@
 ---@return string
 local function gh(repo) return 'https://github.com/' .. repo end
 
--- Build hook
-vim.api.nvim_create_autocmd('PackChanged', {
-  group = vim.api.nvim_create_augroup('telescope-fzf-build', { clear = true }),
-  callback = function(ev)
-    local d = ev.data
-    if d.spec.name ~= 'telescope-fzf-native.nvim' then return end
-    if d.kind ~= 'install' and d.kind ~= 'update' then return end
-    local r = vim.system({ 'make' }, { cwd = d.path }):wait()
-    if r.code ~= 0 then
-      vim.notify('fzf-native build failed:\n' .. (r.stderr or ''), vim.log.levels.ERROR)
-    end
-  end,
-})
-
 vim.pack.add {
 	gh 'nvim-lua/plenary.nvim',
 	gh 'nvim-telescope/telescope.nvim',
