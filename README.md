@@ -1,6 +1,6 @@
 # Tyler's Neovim Config
 
-My personal Neovim config.
+My personal Neovim config. Heavily borrowed from [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim).
 
 ## What's in it
 
